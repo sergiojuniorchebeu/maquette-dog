@@ -61,6 +61,7 @@ export default function Catalogue() {
     const [sexe, setSexe] = useState<Sexe | null>(null);
     const [budget, setBudget] = useState(prixMax);
     const [disponibles, setDisponibles] = useState(false);
+    const [filtresOuverts, setFiltresOuverts] = useState(false);
     const [tri, setTri] = useState<Tri>('recent');
     const [page, setPage] = useState(1);
 
@@ -126,9 +127,36 @@ export default function Catalogue() {
                 {/* Filtres */}
                 <section
                     aria-label="Filtres"
-                    className="mt-10 rounded-carte bg-papier p-5 sm:p-6"
+                    className="mt-8 rounded-carte bg-papier p-4 sm:mt-10 sm:p-6"
                 >
-                    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-[1.1fr_auto_auto_1.2fr] lg:items-end">
+                    <button
+                        type="button"
+                        onClick={() => setFiltresOuverts(!filtresOuverts)}
+                        aria-expanded={filtresOuverts}
+                        aria-controls="champs-filtres"
+                        className="flex h-11 w-full items-center justify-between rounded-[6px] px-1 text-[15px] font-normal focus-visible:outline-2 focus-visible:outline-encre md:hidden"
+                    >
+                        <span className="flex items-center gap-3">
+                            <Icone nom="filtre" className="size-4.5" />
+                            Filtrer les chiens
+                        </span>
+                        <Icone
+                            nom="chevron"
+                            className={cn(
+                                'size-4.5 transition-transform duration-300',
+                                filtresOuverts && 'rotate-180',
+                            )}
+                        />
+                    </button>
+                    <div
+                        id="champs-filtres"
+                        className={cn(
+                            'gap-5 md:grid md:grid-cols-2 lg:grid-cols-[1.1fr_auto_auto_1.2fr] lg:items-end',
+                            filtresOuverts
+                                ? 'mt-4 grid animate-fondu'
+                                : 'hidden',
+                        )}
+                    >
                         <label className="block">
                             <span className="mb-2 block text-sm text-gris">
                                 Race
@@ -275,7 +303,7 @@ export default function Catalogue() {
                     <>
                         <div
                             key={courante}
-                            className="mt-6 grid animate-fondu gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                            className="mt-6 grid animate-fondu grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"
                         >
                             {visibles.map((chiot, i) => (
                                 <Revele

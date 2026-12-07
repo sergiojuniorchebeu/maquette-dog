@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { useState } from 'react';
+import { Children, cloneElement, isValidElement, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Compteur, Revele } from '@/components/animations';
 import { Logo } from '@/components/mise-en-page';
@@ -70,23 +70,25 @@ function Indicateurs({
     }[];
 }) {
     return (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {items.map((item, i) => (
                 <Revele
                     key={item.libelle}
                     delai={i * 80}
-                    className="rounded-carte bg-papier p-6"
+                    className="rounded-carte bg-papier p-4 sm:p-6"
                 >
                     <p className="text-sm text-gris">{item.libelle}</p>
-                    <p className="mt-3 text-[32px] leading-tight font-light tracking-tight whitespace-nowrap">
+                    <p className="mt-2 text-[26px] leading-tight font-light tracking-tight whitespace-nowrap sm:mt-3 sm:text-[32px]">
                         <Compteur valeur={item.valeur} duree={1000} />
                         {item.suffixe && (
-                            <span className="ml-1.5 text-base font-normal text-gris">
+                            <span className="ml-1 text-sm font-normal text-gris sm:ml-1.5 sm:text-base">
                                 {item.suffixe.trim()}
                             </span>
                         )}
                     </p>
-                    <p className="mt-2 text-sm text-gris">{item.note}</p>
+                    <p className="mt-1.5 text-[13px] leading-snug text-gris sm:mt-2 sm:text-sm">
+                        {item.note}
+                    </p>
                 </Revele>
             ))}
         </div>
@@ -111,6 +113,7 @@ function Pastille({ etat }: { etat: Etat }) {
 const cellule = 'px-3 py-3.5 text-left align-middle';
 const entete = cn(cellule, 'text-sm font-normal text-gris');
 
+/** En mobile, chaque ligne devient une fiche : le libellé de colonne précède la valeur. */
 function Tableau({
     colonnes,
     children,
@@ -118,20 +121,36 @@ function Tableau({
     colonnes: string[];
     children: ReactNode;
 }) {
+    const lignes = Children.map(children, (ligne) => {
+        if (!isValidElement<{ children?: ReactNode }>(ligne)) {
+            return ligne;
+        }
+
+        return cloneElement(
+            ligne,
+            undefined,
+            Children.map(ligne.props.children, (cell, i) =>
+                isValidElement<{ 'data-libelle'?: string }>(cell)
+                    ? cloneElement(cell, { 'data-libelle': colonnes[i] ?? '' })
+                    : cell,
+            ),
+        );
+    });
+
     return (
-        <div className="relative -mx-3 overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-[15px]">
+        <div className="relative sm:-mx-3 sm:overflow-x-auto">
+            <table className="tableau w-full border-collapse text-[15px] sm:min-w-[560px]">
                 <thead>
                     <tr className="border-b border-ligne">
-                        {colonnes.map((c) => (
-                            <th key={c} scope="col" className={entete}>
+                        {colonnes.map((c, i) => (
+                            <th key={c || i} scope="col" className={entete}>
                                 {c}
                             </th>
                         ))}
                     </tr>
                 </thead>
-                <tbody className="[&>tr]:border-b [&>tr]:border-ligne [&>tr]:transition-colors [&>tr:hover]:bg-creme/60 [&>tr:last-child]:border-0">
-                    {children}
+                <tbody className="[&>tr]:border-b [&>tr]:border-ligne [&>tr]:transition-colors sm:[&>tr:hover]:bg-creme/60 [&>tr:last-child]:border-0">
+                    {lignes}
                 </tbody>
             </table>
         </div>
@@ -1013,12 +1032,21 @@ function EspaceRole({ role }: { role: Role }) {
             <Head title={`Espace ${fiche.libelle.toLowerCase()}`} />
             <div className="mx-auto grid min-h-screen w-full max-w-[1400px] grid-cols-1 content-start gap-5 p-4 sm:p-6 lg:grid-cols-[260px_1fr]">
                 {/* Barre latérale */}
-                <aside className="flex min-w-0 flex-col rounded-carte bg-papier p-5 lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)]">
-                    <Logo />
+                <aside className="flex min-w-0 flex-col rounded-carte bg-papier p-4 sm:p-5 lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)]">
+                    <div className="flex items-center justify-between gap-3">
+                        <Logo />
+                        <Link
+                            href="/connexion"
+                            aria-label="Se déconnecter"
+                            className="grid size-11 place-items-center rounded-[6px] border border-ligne text-gris transition-colors hover:text-encre focus-visible:outline-2 focus-visible:outline-encre lg:hidden"
+                        >
+                            <Icone nom="sortie" className="size-4.5" />
+                        </Link>
+                    </div>
 
                     <div
                         className={cn(
-                            'mt-6 flex items-center gap-3 rounded-[8px] p-3',
+                            'mt-6 flex items-center gap-3 rounded-[8px] p-3 max-lg:hidden',
                             teintes[fiche.teinte],
                         )}
                     >
@@ -1037,7 +1065,7 @@ function EspaceRole({ role }: { role: Role }) {
 
                     <nav
                         aria-label="Menu de l’espace"
-                        className="mt-5 flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible"
+                        className="-mx-4 mt-4 flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 sm:-mx-5 sm:px-5 lg:mx-0 lg:mt-5 lg:flex-col lg:overflow-visible lg:px-0"
                     >
                         {fiche.menu.map((item, i) => (
                             <button
@@ -1060,7 +1088,7 @@ function EspaceRole({ role }: { role: Role }) {
 
                     <Link
                         href="/connexion"
-                        className="mt-5 flex items-center gap-3 rounded-[6px] px-3.5 py-3 text-[15px] font-normal text-gris transition-colors hover:bg-creme hover:text-encre lg:mt-auto"
+                        className="mt-auto flex items-center gap-3 rounded-[6px] px-3.5 py-3 text-[15px] font-normal text-gris transition-colors hover:bg-creme hover:text-encre max-lg:hidden"
                     >
                         <Icone nom="sortie" className="size-4.5" />
                         Se déconnecter

@@ -35,8 +35,12 @@ function Bandeau() {
         <div className="bg-encre text-[13px] font-normal text-white/85">
             <Conteneur className="flex h-10 items-center justify-between gap-6">
                 <p className="truncate">
-                    Du Cameroun vers l’Europe : 7 pays livrés, dossier sanitaire
-                    complet
+                    Du Cameroun vers l’Europe
+                    <span className="max-sm:hidden">
+                        {' '}
+                        : 7 pays livrés, dossier sanitaire complet
+                    </span>
+                    <span className="sm:hidden"> · 7 pays livrés</span>
                 </p>
                 <div className="hidden shrink-0 items-center gap-6 sm:flex">
                     <span className="flex items-center gap-2">
@@ -294,12 +298,12 @@ function PiedDePage() {
                 {colonnes.map((colonne) => (
                     <div key={colonne.titre}>
                         <p className="text-sm font-medium">{colonne.titre}</p>
-                        <ul className="mt-5 space-y-3 text-[15px] text-white/65">
+                        <ul className="mt-4 space-y-1 text-[15px] text-white/65 sm:mt-5 sm:space-y-3">
                             {colonne.liens.map((lien) => (
                                 <li key={lien.libelle}>
                                     <Link
                                         href={lien.href}
-                                        className="transition-colors hover:text-white"
+                                        className="inline-block py-1.5 transition-colors hover:text-white sm:py-0"
                                     >
                                         {lien.libelle}
                                     </Link>

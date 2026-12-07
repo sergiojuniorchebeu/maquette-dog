@@ -73,14 +73,19 @@ export function Introuvable() {
 /** Frise des six étapes du dossier, avec l'avancement d'un chien. */
 export function FriseDossier({ franchies }: { franchies: number }) {
     return (
-        <ol className="grid gap-5 sm:grid-cols-3 lg:grid-cols-6">
+        <ol className="grid sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
             {etapesExport.map((etape, i) => {
                 const fait = i < franchies;
                 const enCours = i === franchies;
+                const dernier = i === etapesExport.length - 1;
 
                 return (
-                    <li key={etape.titre}>
-                        <div className="flex items-center gap-2">
+                    <li
+                        key={etape.titre}
+                        className="flex gap-4 sm:block"
+                        aria-current={enCours ? 'step' : undefined}
+                    >
+                        <div className="flex flex-col items-center gap-2 sm:flex-row">
                             <span
                                 className={cn(
                                     'grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-medium',
@@ -102,17 +107,26 @@ export function FriseDossier({ franchies }: { franchies: number }) {
                             </span>
                             <span
                                 className={cn(
-                                    'h-px flex-1',
+                                    'w-px flex-1 sm:h-px sm:w-auto',
+                                    dernier && 'max-sm:hidden',
                                     fait ? 'bg-encre' : 'bg-ligne',
                                 )}
                             />
                         </div>
-                        <p className="mt-3 text-[15px] font-normal">
-                            {etape.titre}
-                        </p>
-                        <p className="text-sm text-gris">
-                            {fait ? 'Fait' : enCours ? 'En cours' : etape.duree}
-                        </p>
+                        <div
+                            className={cn('sm:mt-3', !dernier && 'max-sm:pb-5')}
+                        >
+                            <p className="text-[15px] leading-7 font-normal sm:leading-normal">
+                                {etape.titre}
+                            </p>
+                            <p className="text-sm text-gris">
+                                {fait
+                                    ? 'Fait'
+                                    : enCours
+                                      ? 'En cours'
+                                      : etape.duree}
+                            </p>
+                        </div>
                     </li>
                 );
             })}
@@ -164,7 +178,7 @@ export default function Fiche({ slug }: { slug: string }) {
                     <span className="text-encre">{chiot.nom}</span>
                 </nav>
 
-                <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+                <div className="mt-6 grid gap-7 sm:mt-8 sm:gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
                     {/* Galerie */}
                     <div>
                         <div
@@ -209,7 +223,7 @@ export default function Fiche({ slug }: { slug: string }) {
                             </div>
                         )}
 
-                        <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <dl className="mt-6 hidden grid-cols-2 gap-3 sm:grid-cols-3 lg:grid">
                             {reperes.map((r) => (
                                 <div
                                     key={r.libelle}
@@ -330,6 +344,22 @@ export default function Fiche({ slug }: { slug: string }) {
                                 </LienBouton>
                             )}
                         </div>
+
+                        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:hidden">
+                            {reperes.map((r) => (
+                                <div
+                                    key={r.libelle}
+                                    className="rounded-[8px] bg-papier p-4"
+                                >
+                                    <dt className="text-sm text-gris">
+                                        {r.libelle}
+                                    </dt>
+                                    <dd className="mt-1 text-[15px] font-normal">
+                                        {r.valeur}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
                     </div>
                 </div>
 

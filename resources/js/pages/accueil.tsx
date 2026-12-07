@@ -272,23 +272,23 @@ export default function Accueil() {
 
             {/* Garanties */}
             <section>
-                <Conteneur className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <Conteneur className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                     {garanties.map((g, i) => (
                         <Revele
                             key={g.titre}
                             delai={i * 90}
                             className={cn(
-                                'rounded-carte p-6',
+                                'rounded-carte p-4 sm:p-6',
                                 teintes[g.teinte],
                             )}
                         >
                             <span className="grid size-11 place-items-center rounded-[6px] bg-papier/70">
                                 <Icone nom={g.icone} />
                             </span>
-                            <h3 className="mt-8 text-lg font-normal">
+                            <h3 className="mt-5 text-base leading-snug font-normal sm:mt-8 sm:text-lg">
                                 {g.titre}
                             </h3>
-                            <p className="mt-1 text-[15px] leading-relaxed text-encre/70">
+                            <p className="mt-1 text-sm leading-relaxed text-encre/70 sm:text-[15px]">
                                 {g.texte}
                             </p>
                         </Revele>
@@ -360,7 +360,7 @@ export default function Accueil() {
                             texte="Chaque fiche indique où en est le dossier sanitaire du chien et sa première date de départ possible."
                         />
                     </div>
-                    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
                         {selection.map((chiot, i) => (
                             <Revele
                                 key={chiot.slug}
@@ -393,13 +393,13 @@ export default function Accueil() {
                             <li key={etape.titre} className="grid">
                                 <Revele
                                     delai={i * 90}
-                                    className="rounded-carte bg-papier p-6"
+                                    className="rounded-carte bg-papier p-5 sm:p-6"
                                 >
                                     <span className="flex justify-between gap-3 text-sm text-gris">
                                         <span>Étape {i + 1}</span>
                                         <span>{etape.duree}</span>
                                     </span>
-                                    <h3 className="mt-10 text-2xl font-light tracking-tight">
+                                    <h3 className="mt-4 text-xl font-light tracking-tight sm:mt-10 sm:text-2xl">
                                         {etape.titre}
                                     </h3>
                                     <p className="mt-2 text-[15px] leading-relaxed text-gris">

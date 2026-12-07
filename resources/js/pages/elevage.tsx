@@ -200,8 +200,8 @@ export default function Elevage() {
             {/* Contact */}
             <section id="contact" className="scroll-mt-24 pt-24">
                 <Conteneur>
-                    <div className="grid gap-5 lg:grid-cols-2">
-                        <div className="rounded-carte bg-lilas p-7 sm:p-10">
+                    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                        <div className="min-w-0 rounded-carte bg-lilas p-5 sm:p-10">
                             <h2 className="text-3xl leading-tight font-light tracking-tight sm:text-[42px]">
                                 Parlons de votre projet
                             </h2>
@@ -232,7 +232,7 @@ export default function Elevage() {
                             </ul>
                         </div>
 
-                        <div className="rounded-carte bg-papier p-7 sm:p-10">
+                        <div className="min-w-0 rounded-carte bg-papier p-5 sm:p-10">
                             {envoye ? (
                                 <div
                                     role="status"
