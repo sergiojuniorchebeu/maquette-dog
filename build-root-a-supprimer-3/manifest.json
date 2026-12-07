@@ -1,0 +1,132 @@
+{
+  "_carte-chiot-D30_3DJP.js": {
+    "file": "assets/carte-chiot-D30_3DJP.js",
+    "name": "carte-chiot",
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "_mise-en-page-KRD1J8Yn.js": {
+    "file": "assets/mise-en-page-KRD1J8Yn.js",
+    "name": "mise-en-page",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_roles-G8o-g1i4.js": {
+    "file": "assets/roles-G8o-g1i4.js",
+    "name": "roles"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DjT7GMdd.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-EJVaXIIi.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/pages/accueil.tsx",
+      "resources/js/pages/chiots/fiche.tsx",
+      "resources/js/pages/chiots/index.tsx",
+      "resources/js/pages/connexion.tsx",
+      "resources/js/pages/elevage.tsx",
+      "resources/js/pages/espace.tsx",
+      "resources/js/pages/fonctionnement.tsx",
+      "resources/js/pages/reserver.tsx"
+    ]
+  },
+  "resources/js/pages/accueil.tsx": {
+    "file": "assets/accueil-DYTRRqYh.js",
+    "name": "accueil",
+    "src": "resources/js/pages/accueil.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "_carte-chiot-D30_3DJP.js"
+    ]
+  },
+  "resources/js/pages/chiots/fiche.tsx": {
+    "file": "assets/fiche-CE6xNy-g.js",
+    "name": "fiche",
+    "src": "resources/js/pages/chiots/fiche.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "_carte-chiot-D30_3DJP.js"
+    ]
+  },
+  "resources/js/pages/chiots/index.tsx": {
+    "file": "assets/chiots-CgLqq_Td.js",
+    "name": "chiots",
+    "src": "resources/js/pages/chiots/index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "_carte-chiot-D30_3DJP.js"
+    ]
+  },
+  "resources/js/pages/connexion.tsx": {
+    "file": "assets/connexion-CGS6RRMu.js",
+    "name": "connexion",
+    "src": "resources/js/pages/connexion.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "_roles-G8o-g1i4.js"
+    ]
+  },
+  "resources/js/pages/elevage.tsx": {
+    "file": "assets/elevage-DFtCPCJg.js",
+    "name": "elevage",
+    "src": "resources/js/pages/elevage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/pages/espace.tsx": {
+    "file": "assets/espace-BcC6cru9.js",
+    "name": "espace",
+    "src": "resources/js/pages/espace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "resources/js/pages/chiots/fiche.tsx",
+      "_roles-G8o-g1i4.js"
+    ]
+  },
+  "resources/js/pages/fonctionnement.tsx": {
+    "file": "assets/fonctionnement-VZipHqLg.js",
+    "name": "fonctionnement",
+    "src": "resources/js/pages/fonctionnement.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js"
+    ]
+  },
+  "resources/js/pages/reserver.tsx": {
+    "file": "assets/reserver-BFe9HDsJ.js",
+    "name": "reserver",
+    "src": "resources/js/pages/reserver.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_mise-en-page-KRD1J8Yn.js",
+      "resources/js/app.tsx",
+      "resources/js/pages/chiots/fiche.tsx"
+    ]
+  }
+}

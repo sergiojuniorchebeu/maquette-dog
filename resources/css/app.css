@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/* Outfit (OFL), police variable embarquée : fonctionne hors ligne */
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 300 600;
+    font-display: swap;
+    src: url('/fonts/outfit-latin.woff2') format('woff2');
+}
+
+@theme {
+    --font-sans:
+        'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Neutres */
+    --color-creme: #faf6ef;
+    --color-papier: #ffffff;
+    --color-encre: #151515;
+    --color-gris: #6b6760;
+    --color-ligne: #ece6db;
+
+    /* Pastels */
+    --color-abricot: #ffd8b5;
+    --color-ciel: #cfe5f8;
+    --color-citron: #f9e9a8;
+    --color-menthe: #cbebd9;
+    --color-lilas: #e0d8f7;
+    --color-rose: #f8d5dc;
+
+    /* Rayons : bouton = 70 % d'une pilule (hauteur 52 px) */
+    --radius-bouton: 18px;
+    --radius-carte: 10px;
+
+    /* Animations */
+    --animate-monte: monte 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-flotte: flotte 6s ease-in-out infinite;
+    --animate-defile: defile 38s linear infinite;
+    --animate-fondu: fondu 0.5s ease both;
+    --animate-pousse: pousse 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @keyframes pousse {
+        from {
+            transform: scaleY(0);
+        }
+        to {
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes monte {
+        from {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes flotte {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes defile {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @keyframes fondu {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Apparition au défilement (voir components/animations.tsx) */
+.revele {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revele.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .revele {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+::selection {
+    background: var(--color-abricot);
+}
